@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "tasks": ["openwebui-agent-sync"],
+  "title": "Как получить настройки агента из Open WebUI",
+  "persona": "Администратор LLM",
+  "seeds": [],
+  "help": ["Catalog.AI_Агенты"],
+  "status": "draft"
+}

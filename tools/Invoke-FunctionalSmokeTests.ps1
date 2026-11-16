@@ -166,6 +166,10 @@ try {
     if ($knowledgeBundleResult.Count -ne 1) {
         throw "Knowledge bundles test did not run exactly once. See $resultFile"
     }
+    $openWebUiResult = @($resultLines | Where-Object { $_ -like "PASS|openwebui_sync|*" })
+    if ($openWebUiResult.Count -ne 1) {
+        throw "Open WebUI synchronization test must pass exactly once."
+    }
     $mcpResult = @($resultLines | Where-Object { $_ -like "PASS|mcp_integration|*" })
     if ($mcpResult.Count -ne 1) {
         throw "MCP integration test did not run exactly once. See $resultFile"

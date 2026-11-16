@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$BasePath,
     [Parameter(Mandatory = $true)]
-    [ValidateSet("seed", "smoke")]
+    [ValidateSet("seed", "smoke", "openwebui")]
     [string]$Mode,
     [Parameter(Mandatory = $true)]
     [string]$ResultPath

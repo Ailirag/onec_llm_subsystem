@@ -139,6 +139,8 @@
 			<CommonModule>AI_Инструкции</CommonModule>
 			<CommonModule>AI_ПакетыСценариев</CommonModule>
 			<CommonModule>AI_Знания</CommonModule>
+			<CommonModule>AI_OpenWebUI</CommonModule>
+			<CommonModule>AI_СинхронизацияOpenWebUI</CommonModule>
 			<EventSubscription>AI_КонтрольУникальностиИдентификатораЛогики</EventSubscription>
 			<ScheduledJob>AI_ОбработкаОчередиЗапросов</ScheduledJob>
 			<ScheduledJob>AI_ОбработкаОчередиПодготовкиКВекторизации</ScheduledJob>

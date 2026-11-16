@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "processVersion": "0.66.0",
-  "installedAt": "2026-09-30T00:17:56.9511631+03:00",
+  "processVersion": "0.66.1",
+  "installedAt": "2026-11-04T02:09:14.2471326+03:00",
   "files": {
-    ".1c-workflow.defaults.json": "438d03d00b05ebc62cd20f5cdf3ecb05270538258f583de501653bde5f823c75",
+    ".1c-workflow.defaults.json": "d80f2dafd5a97c7fc60452f8c6ac763a6b6dd4a14ff4ce9541043c1eaf6fbee5",
     "docs/rules/access-rights.md": "0cf8978b4a8bb9fc4bc3d7cdaa14b84056c0d89a2bce8c8bfe0e926268c8b72d",
     "docs/rules/anti-patterns.md": "5f6a4aa883bce4feedcf1426eb483582bbdab00212db7fc42182b05dd2fce3cc",
     "docs/rules/architecture.md": "f92b04882f0e525ff8ab4fccf017c76863a22780faa5e396af0a7e79cd797704",
@@ -43,7 +43,7 @@
     "scripts/workflow/Test-Configuration.ps1": "05a792384b6920a673a31a57d4b2b6e89f53448d999db07968a7ea40c227bfbe",
     "scripts/workflow/Test-SourceIntegrity.ps1": "d09140d8c19b7642f956fb63ac6263082d8ce6457e9356b1aa7d380f234e5db6",
     "scripts/workflow/Test-TestMaintenance.ps1": "d694c3d82145b5ca48c374a98a3a383077e7798ee215ed7feef80e57b1971fab",
-    "scripts/workflow/Workflow.Common.ps1": "17d1aca4863259b32c63d6a87630b754280033a401d70a9a1728919722e39117",
+    "scripts/workflow/Workflow.Common.ps1": "b9665121772df4129787dc67a24de20909bca364d0a7afbd3e0dcdf148edc507",
     "scripts/workflow/Workflow.ReleaseGuides.ps1": "a3158c2bbe27ba7a7a5861c1534b87efedfebfecc4e16782d1da9fe86dfa28ea",
     "tests/web-ui/00-interface/_wait-ready.mjs": "42d4a06bd39e8ec8ba8a0dd91455968b6eef3e82aa2428f835491e22f0749274",
     "tests/web-ui/00-interface/03-changed-objects.test.mjs": "b38820fb22227bd8d8aa9915c8668c6bb4fe6bb6e845fd40319e6ced0af5e8f8",

@@ -1,4 +1,5 @@
 import http from "node:http";
+import { openwebui } from './openwebui.mjs';
 
 const host = process.env.LLM_MOCK_HOST || "127.0.0.1";
 const port = Number(process.env.LLM_MOCK_PORT || 18081);
@@ -570,6 +571,15 @@ function handleChatCompletions(res, body) {
   }
   const hasText = (text) =>
     contains(body.messages, (value) => typeof value === "string" && value.includes(text));
+  if (hasText("OWUI_SKILL_CHECK")) {
+    json(res, 200, {
+      id: `chatcmpl_mock_${++responseSequence}`, object: "chat.completion", model: body.model,
+      choices: [{ index: 0, finish_reason: "stop", message: {
+        role: "assistant", content: hasText("OWUI_SKILL_MARKER") ? "OWUI_SKILL_OK" : "OWUI_SKILL_MISSING",
+      } }], usage: chatUsage(),
+    });
+    return;
+  }
   if (hasText("RAG_SMOKE")) {
     json(res, 200, {
       id: `chatcmpl_mock_${++responseSequence}`,
@@ -663,6 +673,7 @@ function handleChatCompletions(res, body) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || `${host}:${port}`}`);
+  if (openwebui(req, res, url, json)) return;
 
   if (req.method === "GET" && url.pathname === "/health") {
     json(res, 200, { status: "ok" });

@@ -19,6 +19,8 @@
 				<xr:LoadTransparent>false</xr:LoadTransparent>
 			</Picture>
 			<Content>
+			<xr:Item xsi:type="xr:MDObjectRef">CommonModule.AI_OpenWebUI</xr:Item>
+			<xr:Item xsi:type="xr:MDObjectRef">CommonModule.AI_СинхронизацияOpenWebUI</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects>

@@ -749,6 +749,300 @@
 								</Table>
 							</ChildItems>
 						</Page>
+						<Page name="СтраницаOpenWebUI" id="234">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Open WebUI</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="СтраницаOpenWebUIРасширеннаяПодсказка" id="235"/>
+							<ChildItems>
+								<CheckBoxField name="ИспользоватьOpenWebUI" id="236">
+									<DataPath>Объект.ИспользоватьOpenWebUI</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ИспользоватьOpenWebUIКонтекстноеМеню" id="237"/>
+									<ExtendedTooltip name="ИспользоватьOpenWebUIРасширеннаяПодсказка" id="238"/>
+								</CheckBoxField>
+								<InputField name="АдресOpenWebUI" id="239">
+									<DataPath>Объект.АдресOpenWebUI</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Адрес Open WebUI</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="АдресOpenWebUIКонтекстноеМеню" id="240"/>
+									<ExtendedTooltip name="АдресOpenWebUIРасширеннаяПодсказка" id="241"/>
+								</InputField>
+								<InputField name="АгентOpenWebUI" id="242">
+									<DataPath>Объект.АгентOpenWebUI</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Идентификатор агента</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="АгентOpenWebUIКонтекстноеМеню" id="243"/>
+									<ExtendedTooltip name="АгентOpenWebUIРасширеннаяПодсказка" id="244"/>
+								</InputField>
+								<InputField name="ПромптыOpenWebUI" id="245">
+									<DataPath>Объект.ПромптыOpenWebUI</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ID шаблонов, по одному в строке</v8:content>
+										</v8:item>
+									</Title>
+									<Width>70</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Height>3</Height>
+									<MultiLine>true</MultiLine>
+									<ContextMenu name="ПромптыOpenWebUIКонтекстноеМеню" id="246"/>
+									<ExtendedTooltip name="ПромптыOpenWebUIРасширеннаяПодсказка" id="247"/>
+								</InputField>
+								<InputField name="КлючOpenWebUI" id="248">
+									<DataPath>КлючOpenWebUI</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ключ доступа (не сохраняется)</v8:content>
+										</v8:item>
+									</Title>
+									<PasswordMode>true</PasswordMode>
+									<ContextMenu name="КлючOpenWebUIКонтекстноеМеню" id="249"/>
+									<ExtendedTooltip name="КлючOpenWebUIРасширеннаяПодсказка" id="250"/>
+								</InputField>
+								<UsualGroup name="КомандыOpenWebUI" id="251">
+									<Group>AlwaysHorizontal</Group>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="КомандыOpenWebUIРасширеннаяПодсказка" id="252"/>
+									<ChildItems>
+										<Button name="ПолучитьСостояниеOpenWebUI" id="253">
+											<CommandName>Form.Command.ПолучитьСостояниеOpenWebUI</CommandName>
+											<ExtendedTooltip name="ПолучитьСостояниеOpenWebUIРасширеннаяПодсказка" id="254"/>
+										</Button>
+										<Button name="ПрименитьСостояниеOpenWebUI" id="255">
+											<CommandName>Form.Command.ПрименитьСостояниеOpenWebUI</CommandName>
+											<ExtendedTooltip name="ПрименитьСостояниеOpenWebUIРасширеннаяПодсказка" id="256"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+								<CheckBoxField name="ЗаменитьЛокальныеПравкиOpenWebUI" id="257">
+									<DataPath>ЗаменитьЛокальныеПравкиOpenWebUI</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Разрешить замену локальных правок импортированных настроек</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Right</TitleLocation>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ЗаменитьЛокальныеПравкиOpenWebUIКонтекстноеМеню" id="258"/>
+									<ExtendedTooltip name="ЗаменитьЛокальныеПравкиOpenWebUIРасширеннаяПодсказка" id="259"/>
+								</CheckBoxField>
+								<InputField name="ДатаOpenWebUI" id="260">
+									<DataPath>Объект.ДатаOpenWebUI</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Последнее применение</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДатаOpenWebUIКонтекстноеМеню" id="261"/>
+									<ExtendedTooltip name="ДатаOpenWebUIРасширеннаяПодсказка" id="262"/>
+								</InputField>
+								<InputField name="ПредпросмотрOpenWebUI" id="263">
+									<DataPath>ПредпросмотрOpenWebUI</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Состав и результат</v8:content>
+										</v8:item>
+									</Title>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Height>6</Height>
+									<MultiLine>true</MultiLine>
+									<ContextMenu name="ПредпросмотрOpenWebUIКонтекстноеМеню" id="264"/>
+									<ExtendedTooltip name="ПредпросмотрOpenWebUIРасширеннаяПодсказка" id="265"/>
+								</InputField>
+								<LabelDecoration name="ПояснениеИнструментовOpenWebUI" id="266">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выберите локальные MCP-инструменты и отметьте разрешенные. Для нескольких функций одного внешнего сервера скопируйте строку. Python-код и секреты не переносятся.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ПояснениеИнструментовOpenWebUIКонтекстноеМеню" id="267"/>
+									<ExtendedTooltip name="ПояснениеИнструментовOpenWebUIРасширеннаяПодсказка" id="268"/>
+								</LabelDecoration>
+								<Table name="ИнструментыOpenWebUI" id="269">
+									<Height>6</Height>
+									<DataPath>Объект.ИнструментыOpenWebUI</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сопоставления инструментов</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ИнструментыOpenWebUIКонтекстноеМеню" id="270"/>
+									<AutoCommandBar name="ИнструментыOpenWebUIКоманднаяПанель" id="271"/>
+									<ExtendedTooltip name="ИнструментыOpenWebUIРасширеннаяПодсказка" id="272"/>
+									<SearchStringAddition name="ИнструментыOpenWebUIСтрокаПоиска" id="273">
+										<AdditionSource>
+											<Item>ИнструментыOpenWebUI</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ИнструментыOpenWebUIСтрокаПоискаКонтекстноеМеню" id="274"/>
+										<ExtendedTooltip name="ИнструментыOpenWebUIСтрокаПоискаРасширеннаяПодсказка" id="275"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ИнструментыOpenWebUIСостояниеПросмотра" id="276">
+										<AdditionSource>
+											<Item>ИнструментыOpenWebUI</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ИнструментыOpenWebUIСостояниеПросмотраКонтекстноеМеню" id="277"/>
+										<ExtendedTooltip name="ИнструментыOpenWebUIСостояниеПросмотраРасширеннаяПодсказка" id="278"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ИнструментыOpenWebUIУправлениеПоиском" id="279">
+										<AdditionSource>
+											<Item>ИнструментыOpenWebUI</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ИнструментыOpenWebUIУправлениеПоискомКонтекстноеМеню" id="280"/>
+										<ExtendedTooltip name="ИнструментыOpenWebUIУправлениеПоискомРасширеннаяПодсказка" id="281"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<InputField name="ИнструментыOpenWebUIВнешнийИдентификатор" id="282">
+											<DataPath>Объект.ИнструментыOpenWebUI.ВнешнийИдентификатор</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ID Open WebUI</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ИнструментыOpenWebUIВнешнийИдентификаторКонтекстноеМеню" id="283"/>
+											<ExtendedTooltip name="ИнструментыOpenWebUIВнешнийИдентификаторРасширеннаяПодсказка" id="284"/>
+										</InputField>
+										<InputField name="ИнструментыOpenWebUIНаименование" id="285">
+											<DataPath>Объект.ИнструментыOpenWebUI.Наименование</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Наименование</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ИнструментыOpenWebUIНаименованиеКонтекстноеМеню" id="286"/>
+											<ExtendedTooltip name="ИнструментыOpenWebUIНаименованиеРасширеннаяПодсказка" id="287"/>
+										</InputField>
+										<InputField name="ИнструментыOpenWebUIИнструмент" id="288">
+											<DataPath>Объект.ИнструментыOpenWebUI.Инструмент</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Локальный MCP-инструмент</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ИнструментыOpenWebUIИнструментКонтекстноеМеню" id="289"/>
+											<ExtendedTooltip name="ИнструментыOpenWebUIИнструментРасширеннаяПодсказка" id="290"/>
+										</InputField>
+										<CheckBoxField name="ИнструментыOpenWebUIИспользовать" id="291">
+											<DataPath>Объект.ИнструментыOpenWebUI.Использовать</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Разрешить</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ИнструментыOpenWebUIИспользоватьКонтекстноеМеню" id="292"/>
+											<ExtendedTooltip name="ИнструментыOpenWebUIИспользоватьРасширеннаяПодсказка" id="293"/>
+										</CheckBoxField>
+									</ChildItems>
+								</Table>
+								<Table name="ШаблоныOpenWebUI" id="294">
+									<ReadOnly>true</ReadOnly>
+									<Height>4</Height>
+									<DataPath>Объект.ШаблоныOpenWebUI</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Полученные шаблоны запросов</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ШаблоныOpenWebUIКонтекстноеМеню" id="295"/>
+									<AutoCommandBar name="ШаблоныOpenWebUIКоманднаяПанель" id="296"/>
+									<ExtendedTooltip name="ШаблоныOpenWebUIРасширеннаяПодсказка" id="297"/>
+									<SearchStringAddition name="ШаблоныOpenWebUIСтрокаПоиска" id="298">
+										<AdditionSource>
+											<Item>ШаблоныOpenWebUI</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ШаблоныOpenWebUIСтрокаПоискаКонтекстноеМеню" id="299"/>
+										<ExtendedTooltip name="ШаблоныOpenWebUIСтрокаПоискаРасширеннаяПодсказка" id="300"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ШаблоныOpenWebUIСостояниеПросмотра" id="301">
+										<AdditionSource>
+											<Item>ШаблоныOpenWebUI</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ШаблоныOpenWebUIСостояниеПросмотраКонтекстноеМеню" id="302"/>
+										<ExtendedTooltip name="ШаблоныOpenWebUIСостояниеПросмотраРасширеннаяПодсказка" id="303"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ШаблоныOpenWebUIУправлениеПоиском" id="304">
+										<AdditionSource>
+											<Item>ШаблоныOpenWebUI</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ШаблоныOpenWebUIУправлениеПоискомКонтекстноеМеню" id="305"/>
+										<ExtendedTooltip name="ШаблоныOpenWebUIУправлениеПоискомРасширеннаяПодсказка" id="306"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<InputField name="ШаблоныOpenWebUIИдентификатор" id="307">
+											<DataPath>Объект.ШаблоныOpenWebUI.ВнешнийИдентификатор</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ID</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ШаблоныOpenWebUIИдентификаторКонтекстноеМеню" id="308"/>
+											<ExtendedTooltip name="ШаблоныOpenWebUIИдентификаторРасширеннаяПодсказка" id="309"/>
+										</InputField>
+										<InputField name="ШаблоныOpenWebUIНаименование" id="310">
+											<DataPath>Объект.ШаблоныOpenWebUI.Наименование</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Наименование</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="ШаблоныOpenWebUIНаименованиеКонтекстноеМеню" id="311"/>
+											<ExtendedTooltip name="ШаблоныOpenWebUIНаименованиеРасширеннаяПодсказка" id="312"/>
+										</InputField>
+										<InputField name="ШаблоныOpenWebUIТекст" id="313">
+											<DataPath>Объект.ШаблоныOpenWebUI.Текст</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Текст запроса</v8:content>
+												</v8:item>
+											</Title>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MultiLine>true</MultiLine>
+											<ContextMenu name="ШаблоныOpenWebUIТекстКонтекстноеМеню" id="314"/>
+											<ExtendedTooltip name="ШаблоныOpenWebUIТекстРасширеннаяПодсказка" id="315"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
 					</ChildItems>
 				</Pages>
 			</ChildItems>
@@ -761,6 +1055,62 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="КлючOpenWebUI" id="221">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключ open web UI</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПредпросмотрOpenWebUI" id="222">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Предпросмотр open web UI</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СнимокOpenWebUI" id="224">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снимок open web UI</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаменитьЛокальныеПравкиOpenWebUI" id="226">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заменить локальные правки open web UI</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
 		</Attribute>
 	</Attributes>
 	<Commands>
@@ -778,6 +1128,36 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ДобавитьПользователя</Action>
+		</Command>
+		<Command name="ПолучитьСостояниеOpenWebUI" id="222">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Получить состояние</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочитать системную инструкцию, текстовые навыки, выбранные шаблоны и состав tools. Изменения применяются отдельной командой.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПолучитьСостояниеOpenWebUI</Action>
+		</Command>
+		<Command name="ПрименитьСостояниеOpenWebUI" id="223">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и применить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать карточку и применить показанный снимок. Локальные права, провайдер и модель сохраняются.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПрименитьСостояниеOpenWebUI</Action>
 		</Command>
 	</Commands>
 </Form>

@@ -8612,6 +8612,54 @@ function Get-WorkflowChangedPaths {
     )
 }
 
+function Test-WorkflowProgrammaticDataProcessor {
+    # Пропуск допустим только для полностью описанной обработки без интерфейса.
+    # Заимствованное описание без исходного объекта не доказывает отсутствие формы.
+    param(
+        [string]$RepositoryRoot,
+        [object[]]$Components,
+        [string]$ObjectName
+    )
+
+    $completeDescription = $false
+    foreach ($component in $Components) {
+        $path = Join-Path $RepositoryRoot "$($component.sourceDir)/DataProcessors/$ObjectName.xml"
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+            continue
+        }
+        $formsPath = Join-Path (Split-Path $path -Parent) "$ObjectName/Forms"
+        if (Test-Path -LiteralPath $formsPath -PathType Container) {
+            if (@(Get-ChildItem -LiteralPath $formsPath -Recurse -File -Filter "*.xml").Count -gt 0) {
+                return $false
+            }
+        }
+        [xml]$xml = [System.IO.File]::ReadAllText($path)
+        $object = $xml.SelectSingleNode("/*[local-name()='MetaDataObject']/*[local-name()='DataProcessor']")
+        if ($null -eq $object) {
+            return $false
+        }
+        $properties = $object.SelectSingleNode("*[local-name()='Properties']")
+        $children = $object.SelectSingleNode("*[local-name()='ChildObjects']")
+        if ($null -eq $properties -or $null -eq $children) {
+            return $false
+        }
+        if ($children.SelectNodes("*").Count -gt 0) {
+            return $false
+        }
+        foreach ($formProperty in @("DefaultForm", "AuxiliaryForm")) {
+            $form = $properties.SelectSingleNode("*[local-name()='$formProperty']")
+            if ($null -ne $form -and -not [string]::IsNullOrWhiteSpace($form.InnerText)) {
+                return $false
+            }
+        }
+        $belonging = $properties.SelectSingleNode("*[local-name()='ObjectBelonging']")
+        if ($null -eq $belonging -or $belonging.InnerText -eq "Own") {
+            $completeDescription = $true
+        }
+    }
+    return $completeDescription
+}
+
 function Get-WorkflowChangedUiTargets {
     <#
     .SYNOPSIS
@@ -8756,6 +8804,15 @@ function Get-WorkflowChangedUiTargets {
     $result = @()
     foreach ($key in @($found.Keys)) {
         $entry = $found[$key]
+        # Изменение метаданных или формы, в том числе её удаление, нельзя превратить
+        # в пропуск UI. Исключение относится только к правкам программных модулей.
+        $interfaceChanges = @($entry.changedPaths | Where-Object {
+            $_ -notmatch '/DataProcessors/[^/]+/Ext/(ObjectModule|ManagerModule)\.bsl$'
+        })
+        if ($entry.kind -eq "Обработка" -and $interfaceChanges.Count -eq 0) {
+            $entry.openable = -not (Test-WorkflowProgrammaticDataProcessor `
+                -RepositoryRoot $RepositoryRoot -Components $components -ObjectName $entry.name)
+        }
         $result += [pscustomobject]@{
             kind = $entry.kind
             name = $entry.name

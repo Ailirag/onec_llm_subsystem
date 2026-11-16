@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "processVersion": "0.66.0",
+  "processVersion": "0.66.1",
   "mainBranch": "main",
   "localStateDir": ".build/workflow",
   "parallel": {
