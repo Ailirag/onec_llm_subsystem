@@ -5,6 +5,7 @@ const host = process.env.LLM_MOCK_HOST || "127.0.0.1";
 const port = Number(process.env.LLM_MOCK_PORT || 18081);
 let responseSequence = 0;
 let fileSequence = 0;
+const responseScenarios = new Map();
 
 // RAG: OpenAI-compatible embeddings on /v1/embeddings and a Qdrant REST subset
 // under /qdrant. Keys are checked strictly, so a request with a missing or
@@ -195,6 +196,40 @@ function contains(value, predicate) {
     return Object.values(value).some((item) => contains(item, predicate));
   }
   return false;
+}
+
+function findValue(value, predicate) {
+  if (predicate(value)) return value;
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const found = findValue(item, predicate);
+      if (found !== undefined) return found;
+    }
+  } else if (value && typeof value === "object") {
+    for (const item of Object.values(value)) {
+      const found = findValue(item, predicate);
+      if (found !== undefined) return found;
+    }
+  }
+  return undefined;
+}
+
+function checkGatewayAttribution(req, body, expectPresent) {
+  const userField = typeof body?.user === "string" ? body.user : "";
+  const userIdHeader = String(req.headers["x-ai-user-id"] || "");
+  const userHeader = String(req.headers["x-ai-user"] || "");
+  const scenarioHeader = String(req.headers["x-ai-scenario"] || "");
+  if (expectPresent) {
+    if (!userField.startsWith("1c:")) return "missing_body_user";
+    if (!userIdHeader) return "missing_x_ai_user_id";
+    if (!userHeader) return "missing_x_ai_user";
+    if (scenarioHeader !== "sprint2.gateway") return `unexpected_x_ai_scenario:${scenarioHeader}`;
+    return "";
+  }
+  if (userField || userIdHeader || userHeader || scenarioHeader) {
+    return `unexpected_attribution:${userField}|${userIdHeader}|${scenarioHeader}`;
+  }
+  return "";
 }
 
 function responsesUsage() {
@@ -447,10 +482,29 @@ function handleQdrant(req, res, url, body) {
   qdrantError(res, 404, `Mock Qdrant route not found: ${req.method} ${url.pathname}`);
 }
 
-function handleResponses(res, body) {
+function handleResponses(req, res, body) {
   const id = `resp_mock_${++responseSequence}`;
   const hasText = (text) =>
     contains(body.input, (value) => typeof value === "string" && value.includes(text));
+  const previousScenario = responseScenarios.get(body.previous_response_id);
+
+  if (hasText("GATEWAY_ATTRIBUTION_CHECK") || hasText("GATEWAY_NO_ATTRIBUTION_CHECK")) {
+    const expectPresent = hasText("GATEWAY_ATTRIBUTION_CHECK");
+    const err = checkGatewayAttribution(req, body, expectPresent);
+    if (err) {
+      json(res, 400, { status: 400, detail: err });
+      return;
+    }
+    json(res, 200, {
+      id,
+      object: "response",
+      status: "completed",
+      model: body.model,
+      output: [outputMessage(expectPresent ? "MOCK_GATEWAY_ATTRIBUTION_OK" : "MOCK_GATEWAY_NO_ATTRIBUTION_OK")],
+      usage: responsesUsage(),
+    });
+    return;
+  }
 
   if (body.text?.format?.type === 'json_schema') {
     if (body.text.format.strict !== true || body.text.format.schema?.properties?.count?.type !== 'integer') {
@@ -494,6 +548,84 @@ function handleResponses(res, body) {
     body.input,
     (value) => value?.type === "function_call_output",
   );
+  if (hasText("AGENT_SHOW_OBJECT") || previousScenario?.startsWith("show_object_")) {
+    if (previousScenario === "show_object_action") {
+      json(res, 200, {
+        id,
+        object: "response",
+        status: "completed",
+        model: body.model,
+        output: [outputMessage("MOCK_SHOW_OBJECT_OK")],
+        usage: responsesUsage(),
+      });
+      return;
+    }
+
+    if (previousScenario === "show_object_execute") {
+      const queryOutput = findValue(
+        body.input,
+        (value) => typeof value === "string" && value.includes('"row_count"'),
+      );
+      let queryReference;
+      try {
+        queryReference = findValue(
+          JSON.parse(queryOutput),
+          (value) => value?.metadata === "Справочник.Контрагенты"
+            && /^[0-9a-f-]{36}$/i.test(value?.id),
+        );
+      } catch {
+        queryReference = undefined;
+      }
+      if (queryReference === undefined) {
+        json(res, 400, { status: 400, detail: "query_result_without_object_id" });
+        return;
+      }
+      responseScenarios.set(id, "show_object_action");
+      json(res, 200, {
+        id,
+        object: "response",
+        status: "completed",
+        model: body.model,
+        output: [{
+          type: "function_call",
+          id: "fc_mock_show_3",
+          call_id: "call_mock_show_3",
+          name: "show_objects",
+          arguments: JSON.stringify({
+            metadata: "Справочник.Контрагенты",
+            mode: "object",
+            ids: [queryReference.id],
+          }),
+        }],
+        usage: responsesUsage(),
+      });
+      return;
+    }
+
+    const query = [
+      "ВЫБРАТЬ РАЗРЕШЕННЫЕ ПЕРВЫЕ 1",
+      "Т.Ссылка КАК Ссылка",
+      "ИЗ Справочник.Контрагенты КАК Т",
+      'ГДЕ Т.Код = "AT0000001"',
+    ].join("\n");
+    const executeQuery = previousScenario === "show_object_validate";
+    responseScenarios.set(id, executeQuery ? "show_object_execute" : "show_object_validate");
+    json(res, 200, {
+      id,
+      object: "response",
+      status: "completed",
+      model: body.model,
+      output: [{
+        type: "function_call",
+        id: executeQuery ? "fc_mock_show_2" : "fc_mock_show_1",
+        call_id: executeQuery ? "call_mock_show_2" : "call_mock_show_1",
+        name: executeQuery ? "query_execute" : "query_validate",
+        arguments: JSON.stringify({ query, parameters: [] }),
+      }],
+      usage: responsesUsage(),
+    });
+    return;
+  }
   if (hasText("CORE_CONTEXT") && !hasToolOutput && !hasText('"expected_counterparties":37')) {
     json(res, 400, { status: 400, detail: "application_context_missing" });
     return;
@@ -559,7 +691,7 @@ function handleResponses(res, body) {
   });
 }
 
-function handleChatCompletions(res, body) {
+function handleChatCompletions(req, res, body) {
   if (body.response_format?.type === 'json_schema') {
     if (body.response_format.json_schema?.strict !== true) {
       json(res, 400, { status: 400, detail: 'invalid_schema_contract' });
@@ -571,6 +703,29 @@ function handleChatCompletions(res, body) {
   }
   const hasText = (text) =>
     contains(body.messages, (value) => typeof value === "string" && value.includes(text));
+  if (hasText("GATEWAY_ATTRIBUTION_CHECK") || hasText("GATEWAY_NO_ATTRIBUTION_CHECK")) {
+    const expectPresent = hasText("GATEWAY_ATTRIBUTION_CHECK");
+    const err = checkGatewayAttribution(req, body, expectPresent);
+    if (err) {
+      json(res, 400, { status: 400, detail: err });
+      return;
+    }
+    json(res, 200, {
+      id: `chatcmpl_mock_${++responseSequence}`,
+      object: "chat.completion",
+      model: body.model,
+      choices: [{
+        index: 0,
+        finish_reason: "stop",
+        message: {
+          role: "assistant",
+          content: expectPresent ? "MOCK_GATEWAY_ATTRIBUTION_OK" : "MOCK_GATEWAY_NO_ATTRIBUTION_OK",
+        },
+      }],
+      usage: chatUsage(),
+    });
+    return;
+  }
   if (hasText("OWUI_SKILL_CHECK")) {
     json(res, 200, {
       id: `chatcmpl_mock_${++responseSequence}`, object: "chat.completion", model: body.model,
@@ -725,12 +880,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && url.pathname === "/v1/responses") {
-    handleResponses(res, body);
+    handleResponses(req, res, body);
     return;
   }
 
   if (req.method === "POST" && url.pathname === "/v1/chat/completions") {
-    handleChatCompletions(res, body);
+    handleChatCompletions(req, res, body);
     return;
   }
 

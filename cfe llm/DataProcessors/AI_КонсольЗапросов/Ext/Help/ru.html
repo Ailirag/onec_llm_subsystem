@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link rel="stylesheet" type="text/css" href="v8help://service_book/service_style"/>
+</head>
+<body>
+<h1>Консоль запросов (LLM)</h1>
+<p>Инструмент разработчика и внедренца для отладки запросов 1С на живых данных и совместной работы с языковой моделью.</p>
+<p>Доступ к обработке ограничен ролями <strong>AI_КонсольЗапросов</strong> и <strong>AI_ПолныеПрава</strong>. Обычные пользователи подсистемы работают с данными через безопасный <a href="DataProcessor.AI_ЧатПоДаннымБазы/Help">Чат по данным базы</a>.</p>
+
+<h2>Работа с запросами и вкладкой LLM</h2>
+<ol>
+<li>Напишите и выполните запрос на вкладке «Консоль запросов»: доступны параметры, временные таблицы, замер времени, план выполнения и дерево результата.</li>
+<li>На вкладке «LLM» выберите провайдера, модель, тип API и при необходимости агента. Нажмите «Обогатить данными запроса», чтобы передать результат запроса в контекст модели в формате CSV.</li>
+<li>Задайте вопрос в поле «Сообщение» и нажмите «Отправить».</li>
+</ol>
+<p>Точку с запятой внутри текстовых значений экранируйте обратной косой чертой: <code>\;</code>.</p>
+<p>См. также: <a href="DataProcessor.AI_ЧатПоДаннымБазы/Help">Чат по данным базы</a>, <a href="Subsystem.LLM/Help">Подсистема LLM</a>.</p>
+<!--session-links-->
+<script type="text/javascript">
+(function () {
+    var parameters = window.location.search;
+    if (!parameters) return;
+    for (var i = 0; i < document.links.length; i++) {
+        var link = document.links[i];
+        if (link.href.indexOf('/mdobject/') >= 0 && link.href.indexOf('?') < 0) {
+            link.href = link.href + parameters;
+        }
+    }
+})();
+</script>
+<!--/session-links-->
+</body>
+</html>

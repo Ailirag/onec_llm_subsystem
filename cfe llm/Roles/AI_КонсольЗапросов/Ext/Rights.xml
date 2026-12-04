@@ -62,6 +62,17 @@
 		</right>
 	</object>
 	<object>
+		<name>DataProcessor.AI_КонсольЗапросов</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>InformationRegister.AI_ВозможностиМоделей</name>
 		<right><name>Read</name><value>true</value></right>
 		<right><name>View</name><value>true</value></right>

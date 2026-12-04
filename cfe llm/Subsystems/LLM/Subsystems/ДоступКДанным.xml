@@ -32,6 +32,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.AI_ДоступКАгентамКлиентСервер</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Role.AI_АнализДанныхАгентом</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Role.AI_КонсольЗапросов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.AI_КонсольЗапросов</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

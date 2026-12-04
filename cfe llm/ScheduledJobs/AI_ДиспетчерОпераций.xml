@@ -13,7 +13,7 @@
 			<MethodName>CommonModule.AI_ДиспетчерОпераций.ОбработатьОчередь</MethodName>
 			<Description>Диспетчер агентских операций</Description>
 			<Key>AI_ДиспетчерОпераций</Key>
-			<Use>true</Use>
+			<Use>false</Use>
 			<Predefined>true</Predefined>
 			<RestartCountOnFailure>3</RestartCountOnFailure>
 			<RestartIntervalOnFailure>10</RestartIntervalOnFailure>

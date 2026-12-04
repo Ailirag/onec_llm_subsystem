@@ -202,6 +202,7 @@
 			<DataProcessor>OPI_HTTPКлиент</DataProcessor>
 			<DataProcessor>AI_Песочница</DataProcessor>
 			<DataProcessor>AI_ЧатПоДаннымБазы</DataProcessor>
+			<DataProcessor>AI_КонсольЗапросов</DataProcessor>
 			<DataProcessor>AI_МониторАгентскихОпераций</DataProcessor>
 			<DataProcessor>AI_ПомощникКонтекста</DataProcessor>
 			<DataProcessor>AI_НовоеДействие</DataProcessor>

@@ -13,7 +13,7 @@
 			<MethodName>CommonModule.AI_ОбслуживаниеСервер.ОчиститьУстаревшие</MethodName>
 			<Description>AI_ОчисткаЖурналовИДиалогов</Description>
 			<Key/>
-			<Use>true</Use>
+			<Use>false</Use>
 			<Predefined>true</Predefined>
 			<RestartCountOnFailure>3</RestartCountOnFailure>
 			<RestartIntervalOnFailure>10</RestartIntervalOnFailure>
