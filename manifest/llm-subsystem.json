@@ -12,7 +12,7 @@
     "name": "LLMSubsystem",
     "synonym": "Подсистема LLM",
     "vendor": "Ailirag",
-    "version": "1.0.0.0",
+    "version": "1.2.0.0",
     "copyright": "Copyright 2026 Ailirag contributors",
     "vendorInformationAddress": "https://github.com/Ailirag",
     "configurationInformationAddress": "https://github.com/Ailirag/onec_llm_subsystem",
