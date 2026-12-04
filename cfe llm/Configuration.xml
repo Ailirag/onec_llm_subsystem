@@ -40,7 +40,7 @@
 					<v8:content>LLM</v8:content>
 				</v8:item>
 			</Synonym>
-			<Comment/>
+			<Comment />
 			<ConfigurationExtensionPurpose>AddOn</ConfigurationExtensionPurpose>
 			<KeepMappingToExtendedConfigurationObjectsByIDs>true</KeepMappingToExtendedConfigurationObjectsByIDs>
 			<NamePrefix>Нейро_</NamePrefix>
@@ -56,8 +56,8 @@
 			<Vendor>Ailirag</Vendor>
 			<Version>1.1.0.0</Version>
 			<DefaultLanguage>Language.Русский</DefaultLanguage>
-			<BriefInformation/>
-			<DetailedInformation/>
+			<BriefInformation />
+			<DetailedInformation />
 			<Copyright>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -141,6 +141,7 @@
 			<CommonModule>AI_Знания</CommonModule>
 			<CommonModule>AI_OpenWebUI</CommonModule>
 			<CommonModule>AI_СинхронизацияOpenWebUI</CommonModule>
+			<CommonModule>AI_СекретыПодключений</CommonModule>
 			<EventSubscription>AI_КонтрольУникальностиИдентификатораЛогики</EventSubscription>
 			<ScheduledJob>AI_ОбработкаОчередиЗапросов</ScheduledJob>
 			<ScheduledJob>AI_ОбработкаОчередиПодготовкиКВекторизации</ScheduledJob>
@@ -157,6 +158,8 @@
 			<Constant>AI_СрокХраненияОперацийДней</Constant>
 			<Constant>AI_СрокХраненияОценокДней</Constant>
 			<Constant>AI_АдаптерКонфигурации</Constant>
+			<Constant>AI_РазрешитьПроизвольныеФоновыеЗадания</Constant>
+			<Constant>AI_ОтключитьПроверкуСертификатовTLS</Constant>
 			<CommonForm>AI_НастройкиПодсистемы</CommonForm>
 			<Catalog>AI_Провайдеры</Catalog>
 			<Catalog>AI_Модели</Catalog>
@@ -216,6 +219,7 @@
 			<InformationRegister>AI_ЗаголовкиДиалогов</InformationRegister>
 			<InformationRegister>AI_ИдемпотентностьАгентскихОпераций</InformationRegister>
 			<InformationRegister>AI_ОценкиРезультатов</InformationRegister>
+			<InformationRegister>AI_СекретыПодключений</InformationRegister>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>

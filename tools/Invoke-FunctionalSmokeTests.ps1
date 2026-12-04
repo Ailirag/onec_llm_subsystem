@@ -89,6 +89,61 @@ function Assert-McpSecretAccessContract {
     }
 }
 
+function Assert-ConnectionSecretAccessContract {
+    $restrictedRoles = @(
+        "AI_ПользовательLLM",
+        "AI_АнализДанныхАгентом",
+        "AI_АдминистраторMCP",
+        "AI_КонсольЗапросов"
+    )
+    $protectedObjects = @(
+        "InformationRegister.AI_СекретыПодключений",
+        "Constant.AI_ОтключитьПроверкуСертификатовTLS",
+        "Constant.AI_РазрешитьПроизвольныеФоновыеЗадания"
+    )
+    foreach ($role in $restrictedRoles) {
+        $rightsPath = Join-Path $repositoryPath "cfe llm\Roles\$role\Ext\Rights.xml"
+        [xml]$rights = Get-Content -Raw -LiteralPath $rightsPath -Encoding UTF8
+        $setNewNode = $rights.SelectSingleNode("/*[local-name()='Rights']/*[local-name()='setForNewObjects']")
+        if ($null -eq $setNewNode -or $setNewNode.InnerText.Trim().ToLowerInvariant() -ne "false") {
+            throw "Role $role must keep setForNewObjects=false: $rightsPath"
+        }
+        foreach ($objName in $protectedObjects) {
+            $node = $rights.SelectSingleNode(
+                "//*[local-name()='object'][*[local-name()='name']='$objName']")
+            if ($null -ne $node) {
+                throw "Role $role must not have rights on ${objName}: $rightsPath"
+            }
+        }
+    }
+
+    $adminRightsPath = Join-Path $repositoryPath "cfe llm\Roles\AI_ПолныеПрава\Ext\Rights.xml"
+    [xml]$adminRights = Get-Content -Raw -LiteralPath $adminRightsPath -Encoding UTF8
+    $adminSetNew = $adminRights.SelectSingleNode("/*[local-name()='Rights']/*[local-name()='setForNewObjects']")
+    if ($null -eq $adminSetNew -or $adminSetNew.InnerText.Trim().ToLowerInvariant() -ne "true") {
+        throw "Role AI_ПолныеПрава must keep setForNewObjects=true: $adminRightsPath"
+    }
+
+    $modulePath = Join-Path $repositoryPath "cfe llm\CommonModules\AI_СекретыПодключений.xml"
+    [xml]$module = Get-Content -Raw -LiteralPath $modulePath -Encoding UTF8
+    $properties = $module.SelectSingleNode(
+        "//*[local-name()='CommonModule']/*[local-name()='Properties']")
+    $server = $properties.SelectSingleNode("*[local-name()='Server']").InnerText.Trim().ToLowerInvariant()
+    $serverCall = $properties.SelectSingleNode("*[local-name()='ServerCall']").InnerText.Trim().ToLowerInvariant()
+    $privileged = $properties.SelectSingleNode("*[local-name()='Privileged']").InnerText.Trim().ToLowerInvariant()
+    if ($server -ne "true" -or $serverCall -ne "false" -or $privileged -ne "false") {
+        throw "AI_СекретыПодключений must be server-only, unavailable for client server calls, and not metadata-privileged."
+    }
+
+    $moduleSourcePath = Join-Path $repositoryPath `
+        "cfe llm\CommonModules\AI_СекретыПодключений\Ext\Module.bsl"
+    $moduleSource = Get-Content -Raw -LiteralPath $moduleSourcePath -Encoding UTF8
+    if ($moduleSource -notmatch 'УстановитьПривилегированныйРежим\(Истина\)' -or
+        $moduleSource -notmatch 'УстановитьПривилегированныйРежим\(ИсходныйРежим\)') {
+        throw "AI_СекретыПодключений must bracket privileged storage access with a restored privileged mode."
+    }
+}
+
 function Wait-MockProvider {
     param([int]$Seconds)
 
@@ -109,6 +164,7 @@ function Wait-MockProvider {
 $baseFullPath = [System.IO.Path]::GetFullPath($BasePath)
 Assert-KnowledgeBundleHelpRegistration
 Assert-McpSecretAccessContract
+Assert-ConnectionSecretAccessContract
 if (-not (Test-Path -LiteralPath (Join-Path $baseFullPath "1Cv8.1CD"))) {
     throw "Functional test base does not exist. Run tools\Initialize-FunctionalTestEnvironment.ps1 first."
 }
@@ -173,6 +229,10 @@ try {
     $mcpResult = @($resultLines | Where-Object { $_ -like "PASS|mcp_integration|*" })
     if ($mcpResult.Count -ne 1) {
         throw "MCP integration test did not run exactly once. See $resultFile"
+    }
+    $securityHardeningResult = @($resultLines | Where-Object { $_ -like "PASS|security_hardening|*" })
+    if ($securityHardeningResult.Count -ne 1) {
+        throw "Security hardening test did not run exactly once. See $resultFile"
     }
 } finally {
     if ($ownsMockProcess -and $mockProcess -and -not $mockProcess.HasExited) {
