@@ -13,6 +13,7 @@ $repositoryPath = Split-Path $PSScriptRoot -Parent
 $buildPath = Join-Path $repositoryPath ".build\functional-tests"
 $resultFile = Join-Path $buildPath "smoke-result.txt"
 $serverScript = Join-Path $repositoryPath "tests\mock-provider\server.mjs"
+$lintBridgeScript = Join-Path $repositoryPath "tools\mcp-bsl-lint-bridge\server.mjs"
 $modeRunner = Join-Path $PSScriptRoot "Invoke-1CFunctionalTestMode.ps1"
 
 function Assert-KnowledgeBundleHelpRegistration {
@@ -144,6 +145,31 @@ function Assert-ConnectionSecretAccessContract {
     }
 }
 
+function Assert-QueryConsoleExtractionContract {
+    $dpRoot = Join-Path $repositoryPath "cfe llm\DataProcessors"
+    $consoleOwner = Join-Path $dpRoot "AI_КонсольЗапросов.xml"
+    $consoleHelpXml = Join-Path $dpRoot "AI_КонсольЗапросов\Ext\Help.xml"
+    $consoleHelpPage = Join-Path $dpRoot "AI_КонсольЗапросов\Ext\Help\ru.html"
+    foreach ($path in @($consoleOwner, $consoleHelpXml, $consoleHelpPage)) {
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+            throw "AI_КонсольЗапросов required file is missing: $path"
+        }
+    }
+    $legacyConsoleForm = Join-Path $dpRoot "AI_ЧатПоДаннымБазы\Forms\Форма.xml"
+    if (Test-Path -LiteralPath $legacyConsoleForm -PathType Leaf) {
+        throw "Legacy query console form must be removed from AI_ЧатПоДаннымБазы: $legacyConsoleForm"
+    }
+    foreach ($role in @("AI_ПользовательLLM", "AI_АнализДанныхАгентом", "AI_АдминистраторMCP")) {
+        $rightsPath = Join-Path $repositoryPath "cfe llm\Roles\$role\Ext\Rights.xml"
+        [xml]$rights = Get-Content -Raw -LiteralPath $rightsPath -Encoding UTF8
+        $node = $rights.SelectSingleNode(
+            "//*[local-name()='object'][*[local-name()='name']='DataProcessor.AI_КонсольЗапросов']")
+        if ($null -ne $node) {
+            throw "Role $role must not have rights on DataProcessor.AI_КонсольЗапросов: $rightsPath"
+        }
+    }
+}
+
 function Wait-MockProvider {
     param([int]$Seconds)
 
@@ -161,10 +187,28 @@ function Wait-MockProvider {
     throw "Mock provider did not become ready on 127.0.0.1:18081."
 }
 
+function Wait-LintBridge {
+    param([int]$Seconds)
+
+    $deadline = [DateTime]::UtcNow.AddSeconds($Seconds)
+    while ([DateTime]::UtcNow -lt $deadline) {
+        try {
+            $response = Invoke-RestMethod -Uri "http://127.0.0.1:18789/health" -TimeoutSec 1
+            if ($response.ok -eq $true) {
+                return
+            }
+        } catch {
+            Start-Sleep -Milliseconds 250
+        }
+    }
+    throw "BSL lint MCP bridge did not become ready on 127.0.0.1:18789."
+}
+
 $baseFullPath = [System.IO.Path]::GetFullPath($BasePath)
 Assert-KnowledgeBundleHelpRegistration
 Assert-McpSecretAccessContract
 Assert-ConnectionSecretAccessContract
+Assert-QueryConsoleExtractionContract
 if (-not (Test-Path -LiteralPath (Join-Path $baseFullPath "1Cv8.1CD"))) {
     throw "Functional test base does not exist. Run tools\Initialize-FunctionalTestEnvironment.ps1 first."
 }
@@ -172,6 +216,8 @@ New-Item -ItemType Directory -Path $buildPath -Force | Out-Null
 
 $mockProcess = $null
 $ownsMockProcess = $false
+$lintBridgeProcess = $null
+$ownsLintBridge = $false
 try {
     try {
         Wait-MockProvider 1
@@ -188,6 +234,29 @@ try {
             -PassThru
         $ownsMockProcess = $true
         Wait-MockProvider 10
+    }
+
+    try {
+        Wait-LintBridge 1
+    } catch {
+        $node = (Get-Command node -ErrorAction Stop).Source
+        $lintStdout = Join-Path $buildPath "lint-bridge.stdout.log"
+        $lintStderr = Join-Path $buildPath "lint-bridge.stderr.log"
+        $prevLintPort = $env:MCP_BSL_LINT_PORT
+        $env:MCP_BSL_LINT_PORT = "18789"
+        try {
+            $lintBridgeProcess = Start-Process -FilePath $node `
+                -ArgumentList "`"$lintBridgeScript`"" `
+                -WorkingDirectory (Split-Path $lintBridgeScript -Parent) `
+                -WindowStyle Hidden `
+                -RedirectStandardOutput $lintStdout `
+                -RedirectStandardError $lintStderr `
+                -PassThru
+        } finally {
+            $env:MCP_BSL_LINT_PORT = $prevLintPort
+        }
+        $ownsLintBridge = $true
+        Wait-LintBridge 10
     }
 
     Remove-Item -LiteralPath $resultFile -Force -ErrorAction SilentlyContinue
@@ -234,7 +303,18 @@ try {
     if ($securityHardeningResult.Count -ne 1) {
         throw "Security hardening test did not run exactly once. See $resultFile"
     }
+    $agentDataResult = @($resultLines | Where-Object { $_ -like "PASS|metadata_and_queries|*" })
+    if ($agentDataResult.Count -ne 1) {
+        throw "Agent metadata/query/navigation contract test did not run exactly once. See $resultFile"
+    }
+    $sprint2Result = @($resultLines | Where-Object { $_ -like "PASS|sprint2_contracts|*" })
+    if ($sprint2Result.Count -ne 1) {
+        throw "Sprint 2 contracts test did not run exactly once. See $resultFile"
+    }
 } finally {
+    if ($ownsLintBridge -and $lintBridgeProcess -and -not $lintBridgeProcess.HasExited) {
+        Stop-Process -Id $lintBridgeProcess.Id -Force -ErrorAction SilentlyContinue
+    }
     if ($ownsMockProcess -and $mockProcess -and -not $mockProcess.HasExited) {
         Stop-Process -Id $mockProcess.Id -Force -ErrorAction SilentlyContinue
     }

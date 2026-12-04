@@ -334,6 +334,25 @@
 									<ContextMenu name="РежимДиалогаКонтекстноеМеню" id="66"/>
 									<ExtendedTooltip name="РежимДиалогаРасширеннаяПодсказка" id="67"/>
 								</CheckBoxField>
+								<CheckBoxField name="ЗапретитьПрямуюЗапись" id="279">
+									<DataPath>Объект.ЗапретитьПрямуюЗапись</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Запретить прямую запись мимо формы</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Блокирует серверную запись объекта видом действия «Записать объект». Используйте для объектов с клиентской проверкой и интерактивными обработчиками формы (например, в 1С:МДМ и 1С:ДО).</v8:content>
+										</v8:item>
+									</ToolTip>
+									<CheckBoxType>Auto</CheckBoxType>
+									<TitleLocation>Right</TitleLocation>
+									<ContextMenu name="ЗапретитьПрямуюЗаписьКонтекстноеМеню" id="280"/>
+									<ExtendedTooltip name="ЗапретитьПрямуюЗаписьРасширеннаяПодсказка" id="281"/>
+								</CheckBoxField>
 								<InputField name="ЗаголовокДействия" id="68">
 									<DataPath>Объект.ЗаголовокДействия</DataPath>
 									<Title>

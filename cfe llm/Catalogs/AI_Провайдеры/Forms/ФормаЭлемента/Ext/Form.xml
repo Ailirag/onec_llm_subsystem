@@ -262,6 +262,25 @@
 					<ContextMenu name="ТаймаутСекКонтекстноеМеню" id="67"/>
 					<ExtendedTooltip name="ТаймаутСекРасширеннаяПодсказка" id="68"/>
 				</InputField>
+				<CheckBoxField name="ПередаватьИдентификациюШлюзу" id="80">
+					<DataPath>Объект.ПередаватьИдентификациюШлюзу</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Передавать пользователя и сценарий в LLM-шлюз</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Right</TitleLocation>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Добавляет в запросы к OpenAI-совместимому шлюзу поле user и заголовки X-AI-User-Id, X-AI-User, X-AI-Scenario, X-AI-Operation-Id для квот и биллинга</v8:content>
+						</v8:item>
+					</ToolTip>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПередаватьИдентификациюШлюзуКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="ПередаватьИдентификациюШлюзуРасширеннаяПодсказка" id="82"/>
+				</CheckBoxField>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="ГруппаФайлы" id="69">

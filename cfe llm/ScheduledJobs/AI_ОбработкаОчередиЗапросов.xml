@@ -9,11 +9,11 @@
 					<v8:content>AI_ОбработкаОчередиЗапросов</v8:content>
 				</v8:item>
 			</Synonym>
-			<Comment/>
+			<Comment>Устаревшая очередь AI_ОчередьЗапросов. Используйте AI_ДиспетчерОпераций.</Comment>
 			<MethodName>CommonModule.AI_ОбработкаСервер.ОбработкаОчереди</MethodName>
 			<Description>AI_ОбработкаОчередиЗапросов</Description>
 			<Key>AI_ОбработкаОчередиЗапросов</Key>
-			<Use>true</Use>
+			<Use>false</Use>
 			<Predefined>true</Predefined>
 			<RestartCountOnFailure>3</RestartCountOnFailure>
 			<RestartIntervalOnFailure>10</RestartIntervalOnFailure>

@@ -90,23 +90,43 @@ export default async function(ctx) {
     );
   });
 
-  await step('Пользователь LLM не открывает консоль запросов и защищен контрактом форм', async () => {
-    await llmUser.navigateLink('e1cib/app/Обработка.AI_ЧатПоДаннымБазы.Форма.Форма');
+  await step('Пользователь LLM не открывает консоль запросов и защищен ролевой изоляцией AI_КонсольЗапросов', async () => {
+    const nonConsoleRoles = ['AI_ПользовательLLM', 'AI_АнализДанныхАгентом', 'AI_АдминистраторMCP'];
+    for (const role of nonConsoleRoles) {
+      assert.equal(
+        objectRights(readRoleXml(role), 'DataProcessor.AI_КонсольЗапросов').size,
+        0,
+        `${role}: не должна иметь прав на DataProcessor.AI_КонсольЗапросов`,
+      );
+    }
+    const consoleRoleRights = objectRights(readRoleXml('AI_КонсольЗапросов'), 'DataProcessor.AI_КонсольЗапросов');
+    assert.ok(
+      consoleRoleRights.has('Use') && consoleRoleRights.has('View'),
+      'Роль AI_КонсольЗапросов должна выдавать Use и View на DataProcessor.AI_КонсольЗапросов',
+    );
+
+    assert.equal(
+      fs.existsSync(new URL('../../../cfe llm/DataProcessors/AI_ЧатПоДаннымБазы/Forms/Форма.xml', import.meta.url)),
+      false,
+      'Консоль запросов должна быть полностью вынесена из AI_ЧатПоДаннымБазы',
+    );
+
+    await llmUser.navigateLink('e1cib/app/Обработка.AI_КонсольЗапросов');
     const state = await llmUser.getFormState();
     assert.equal(
       state.formCount,
       0,
-      `Пользователь без AI_КонсольЗапросов открыл консоль запросов: ${JSON.stringify(state)}`,
+      `Пользователь без AI_КонсольЗапросов открыл AI_КонсольЗапросов: ${JSON.stringify(state)}`,
     );
 
     const consoleModule = fs.readFileSync(
-      new URL('../../../cfe llm/DataProcessors/AI_ЧатПоДаннымБазы/Forms/Форма/Ext/Form/Module.bsl', import.meta.url),
+      new URL('../../../cfe llm/DataProcessors/AI_КонсольЗапросов/Forms/Форма/Ext/Form/Module.bsl', import.meta.url),
       'utf8',
     );
     assert.ok(
       consoleModule.includes('РольДоступна("AI_КонсольЗапросов")')
         && consoleModule.includes('Отказ = Истина'),
-      'Форма консоли запросов не проверяет роль AI_КонсольЗапросов в ПриСозданииНаСервере',
+      'Форма консоли запросов AI_КонсольЗапросов не проверяет роль AI_КонсольЗапросов в ПриСозданииНаСервере',
     );
     const dialogModule = fs.readFileSync(
       new URL('../../../cfe llm/DataProcessors/AI_ЧатПоДаннымБазы/Forms/ДиалогСАгентом/Ext/Form/Module.bsl', import.meta.url),
@@ -114,8 +134,9 @@ export default async function(ctx) {
     );
     assert.ok(
       dialogModule.includes('Элементы.ОткрытьКонсоль.Видимость')
-        && dialogModule.includes('РольДоступна("AI_КонсольЗапросов")'),
-      'Диалог с агентом не скрывает кнопку ОткрытьКонсоль без роли AI_КонсольЗапросов',
+        && dialogModule.includes('РольДоступна("AI_КонсольЗапросов")')
+        && dialogModule.includes('Обработка.AI_КонсольЗапросов.Форма.Форма'),
+      'Диалог с агентом не скрывает или не перенаправляет ОткрытьКонсоль на AI_КонсольЗапросов',
     );
   });
 }
