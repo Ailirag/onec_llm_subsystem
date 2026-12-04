@@ -7,7 +7,7 @@
 		</v8:item>
 	</Title>
 	<AutoTitle>false</AutoTitle>
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1" />
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
@@ -19,8 +19,8 @@
 					<v8:content>Общие настройки подсистемы. Провайдеры, модели, агенты и сценарии настраиваются в своих справочниках раздела LLM.</v8:content>
 				</v8:item>
 			</Title>
-			<ContextMenu name="ПояснениеНастроекКонтекстноеМеню" id="2"/>
-			<ExtendedTooltip name="ПояснениеНастроекРасширеннаяПодсказка" id="3"/>
+			<ContextMenu name="ПояснениеНастроекКонтекстноеМеню" id="2" />
+			<ExtendedTooltip name="ПояснениеНастроекРасширеннаяПодсказка" id="3" />
 		</LabelDecoration>
 		<UsualGroup name="ГруппаЗапросы" id="4">
 			<Title>
@@ -32,7 +32,7 @@
 			<Group>Vertical</Group>
 			<ShowTitle>true</ShowTitle>
 			<ThroughAlign>Use</ThroughAlign>
-			<ExtendedTooltip name="ГруппаЗапросыРасширеннаяПодсказка" id="5"/>
+			<ExtendedTooltip name="ГруппаЗапросыРасширеннаяПодсказка" id="5" />
 			<ChildItems>
 				<InputField name="ТаймаутЗапросаМоделиСекунд" id="6">
 					<DataPath>НаборКонстант.AI_ТаймаутЗапросаМоделиСекунд</DataPath>
@@ -48,8 +48,8 @@
 							<v8:content>Сколько ждать ответа модели по одному HTTP-запросу. Длинные документы и рассуждающие модели требуют больше.</v8:content>
 						</v8:item>
 					</ToolTip>
-					<ContextMenu name="ТаймаутЗапросаМоделиСекундКонтекстноеМеню" id="7"/>
-					<ExtendedTooltip name="ТаймаутЗапросаМоделиСекундРасширеннаяПодсказка" id="8"/>
+					<ContextMenu name="ТаймаутЗапросаМоделиСекундКонтекстноеМеню" id="7" />
+					<ExtendedTooltip name="ТаймаутЗапросаМоделиСекундРасширеннаяПодсказка" id="8" />
 				</InputField>
 				<InputField name="КоличествоПотоковОбработкиОчереди" id="9">
 					<DataPath>НаборКонстант.AI_КоличествоПотоковОбработкиОчереди</DataPath>
@@ -65,8 +65,8 @@
 							<v8:content>Сколько операций очереди выполняется одновременно: по одной на поток. Больше потоков — быстрее пачка и выше нагрузка на провайдера.</v8:content>
 						</v8:item>
 					</ToolTip>
-					<ContextMenu name="КоличествоПотоковОбработкиОчередиКонтекстноеМеню" id="10"/>
-					<ExtendedTooltip name="КоличествоПотоковОбработкиОчередиРасширеннаяПодсказка" id="11"/>
+					<ContextMenu name="КоличествоПотоковОбработкиОчередиКонтекстноеМеню" id="10" />
+					<ExtendedTooltip name="КоличествоПотоковОбработкиОчередиРасширеннаяПодсказка" id="11" />
 				</InputField>
 				<InputField name="КоличествоПопытокОбработкиЗапросаОчереди" id="12">
 					<DataPath>НаборКонстант.AI_КоличествоПопытокОбработкиЗапросаОчереди</DataPath>
@@ -82,8 +82,8 @@
 							<v8:content>Сколько раз очередь повторяет запрос после сбоя, прежде чем отметить его ошибкой.</v8:content>
 						</v8:item>
 					</ToolTip>
-					<ContextMenu name="КоличествоПопытокОбработкиЗапросаОчередиКонтекстноеМеню" id="13"/>
-					<ExtendedTooltip name="КоличествоПопытокОбработкиЗапросаОчередиРасширеннаяПодсказка" id="14"/>
+					<ContextMenu name="КоличествоПопытокОбработкиЗапросаОчередиКонтекстноеМеню" id="13" />
+					<ExtendedTooltip name="КоличествоПопытокОбработкиЗапросаОчередиРасширеннаяПодсказка" id="14" />
 				</InputField>
 				<CheckBoxField name="ЛогироватьЗапросы" id="15">
 					<DataPath>НаборКонстант.AI_ЛогироватьЗапросы</DataPath>
@@ -101,8 +101,8 @@
 					</ToolTip>
 					<CheckBoxType>Auto</CheckBoxType>
 					<TitleLocation>Right</TitleLocation>
-					<ContextMenu name="ЛогироватьЗапросыКонтекстноеМеню" id="16"/>
-					<ExtendedTooltip name="ЛогироватьЗапросыРасширеннаяПодсказка" id="17"/>
+					<ContextMenu name="ЛогироватьЗапросыКонтекстноеМеню" id="16" />
+					<ExtendedTooltip name="ЛогироватьЗапросыРасширеннаяПодсказка" id="17" />
 				</CheckBoxField>
 			</ChildItems>
 		</UsualGroup>
@@ -116,7 +116,7 @@
 			<Group>Vertical</Group>
 			<ShowTitle>true</ShowTitle>
 			<ThroughAlign>Use</ThroughAlign>
-			<ExtendedTooltip name="ГруппаХранениеРасширеннаяПодсказка" id="19"/>
+			<ExtendedTooltip name="ГруппаХранениеРасширеннаяПодсказка" id="19" />
 			<ChildItems>
 				<InputField name="СрокХраненияОперацийДней" id="20">
 					<DataPath>НаборКонстант.AI_СрокХраненияОперацийДней</DataPath>
@@ -132,8 +132,8 @@
 							<v8:content>Через сколько дней очищаются запросы, контекст и ответы прикладных операций. Сами операции и их статусы остаются.</v8:content>
 						</v8:item>
 					</ToolTip>
-					<ContextMenu name="СрокХраненияОперацийДнейКонтекстноеМеню" id="21"/>
-					<ExtendedTooltip name="СрокХраненияОперацийДнейРасширеннаяПодсказка" id="22"/>
+					<ContextMenu name="СрокХраненияОперацийДнейКонтекстноеМеню" id="21" />
+					<ExtendedTooltip name="СрокХраненияОперацийДнейРасширеннаяПодсказка" id="22" />
 				</InputField>
 				<InputField name="СрокХраненияДиалоговДней" id="23">
 					<DataPath>НаборКонстант.AI_СрокХраненияДиалоговДней</DataPath>
@@ -143,8 +143,8 @@
 							<v8:content>Диалоги</v8:content>
 						</v8:item>
 					</Title>
-					<ContextMenu name="СрокХраненияДиалоговДнейКонтекстноеМеню" id="24"/>
-					<ExtendedTooltip name="СрокХраненияДиалоговДнейРасширеннаяПодсказка" id="25"/>
+					<ContextMenu name="СрокХраненияДиалоговДнейКонтекстноеМеню" id="24" />
+					<ExtendedTooltip name="СрокХраненияДиалоговДнейРасширеннаяПодсказка" id="25" />
 				</InputField>
 				<InputField name="СрокХраненияЖурналаЗапросовДней" id="26">
 					<DataPath>НаборКонстант.AI_СрокХраненияЖурналаЗапросовДней</DataPath>
@@ -154,8 +154,8 @@
 							<v8:content>Журнал запросов</v8:content>
 						</v8:item>
 					</Title>
-					<ContextMenu name="СрокХраненияЖурналаЗапросовДнейКонтекстноеМеню" id="27"/>
-					<ExtendedTooltip name="СрокХраненияЖурналаЗапросовДнейРасширеннаяПодсказка" id="28"/>
+					<ContextMenu name="СрокХраненияЖурналаЗапросовДнейКонтекстноеМеню" id="27" />
+					<ExtendedTooltip name="СрокХраненияЖурналаЗапросовДнейРасширеннаяПодсказка" id="28" />
 				</InputField>
 				<InputField name="СрокХраненияОценокДней" id="29">
 					<DataPath>НаборКонстант.AI_СрокХраненияОценокДней</DataPath>
@@ -171,8 +171,8 @@
 							<v8:content>Через сколько дней очищаются комментарии и исправленные ответы оценок. Сами вердикты остаются.</v8:content>
 						</v8:item>
 					</ToolTip>
-					<ContextMenu name="СрокХраненияОценокДнейКонтекстноеМеню" id="30"/>
-					<ExtendedTooltip name="СрокХраненияОценокДнейРасширеннаяПодсказка" id="31"/>
+					<ContextMenu name="СрокХраненияОценокДнейКонтекстноеМеню" id="30" />
+					<ExtendedTooltip name="СрокХраненияОценокДнейРасширеннаяПодсказка" id="31" />
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
@@ -186,7 +186,7 @@
 			<Group>Vertical</Group>
 			<ShowTitle>true</ShowTitle>
 			<ThroughAlign>Use</ThroughAlign>
-			<ExtendedTooltip name="ГруппаRAGРасширеннаяПодсказка" id="33"/>
+			<ExtendedTooltip name="ГруппаRAGРасширеннаяПодсказка" id="33" />
 			<ChildItems>
 				<InputField name="КоличествоПотоковВекторизации" id="34">
 					<DataPath>НаборКонстант.AI_КоличествоПотоковВекторизации</DataPath>
@@ -196,8 +196,8 @@
 							<v8:content>Потоков векторизации</v8:content>
 						</v8:item>
 					</Title>
-					<ContextMenu name="КоличествоПотоковВекторизацииКонтекстноеМеню" id="35"/>
-					<ExtendedTooltip name="КоличествоПотоковВекторизацииРасширеннаяПодсказка" id="36"/>
+					<ContextMenu name="КоличествоПотоковВекторизацииКонтекстноеМеню" id="35" />
+					<ExtendedTooltip name="КоличествоПотоковВекторизацииРасширеннаяПодсказка" id="36" />
 				</InputField>
 			</ChildItems>
 		</UsualGroup>
@@ -211,7 +211,7 @@
 			<Group>Vertical</Group>
 			<ShowTitle>true</ShowTitle>
 			<ThroughAlign>Use</ThroughAlign>
-			<ExtendedTooltip name="ГруппаИнтеграцияРасширеннаяПодсказка" id="38"/>
+			<ExtendedTooltip name="ГруппаИнтеграцияРасширеннаяПодсказка" id="38" />
 			<ChildItems>
 				<LabelDecoration name="ПояснениеАдаптера" id="39">
 					<Title formatted="false">
@@ -220,8 +220,8 @@
 							<v8:content>Адаптер нужен, когда модель должна выбирать значения, которые ядро само не находит: в Документообороте — роли исполнителей и автоподстановки («Автор процесса»). Это внешняя обработка: сохраните ее ссылкой ниже, зарегистрируйте в «Дополнительных отчетах и обработках» и выберите здесь. Пусто — адаптера нет. Подробнее — в справке (F1).</v8:content>
 						</v8:item>
 					</Title>
-					<ContextMenu name="ПояснениеАдаптераКонтекстноеМеню" id="40"/>
-					<ExtendedTooltip name="ПояснениеАдаптераРасширеннаяПодсказка" id="41"/>
+					<ContextMenu name="ПояснениеАдаптераКонтекстноеМеню" id="40" />
+					<ExtendedTooltip name="ПояснениеАдаптераРасширеннаяПодсказка" id="41" />
 				</LabelDecoration>
 				<InputField name="АдаптерКонфигурации" id="42">
 					<DataPath>НаборКонстант.AI_АдаптерКонфигурации</DataPath>
@@ -245,8 +245,8 @@
 							<v8:content>Обработка из реестра дополнительных обработок или Обработка.&lt;Имя&gt;</v8:content>
 						</v8:item>
 					</InputHint>
-					<ContextMenu name="АдаптерКонфигурацииКонтекстноеМеню" id="43"/>
-					<ExtendedTooltip name="АдаптерКонфигурацииРасширеннаяПодсказка" id="44"/>
+					<ContextMenu name="АдаптерКонфигурацииКонтекстноеМеню" id="43" />
+					<ExtendedTooltip name="АдаптерКонфигурацииРасширеннаяПодсказка" id="44" />
 					<Events>
 						<Event name="StartChoice">АдаптерКонфигурацииНачалоВыбора</Event>
 					</Events>
@@ -266,7 +266,7 @@
 							<v8:content>Сохраняет в файл AI_АдаптерДокументооборота.epf для регистрации в «Дополнительных отчетах и обработках». Не регистрирует его и не заполняет поле «Адаптер конфигурации».</v8:content>
 						</v8:item>
 					</ToolTip>
-					<ExtendedTooltip name="СохранитьАдаптерДокументооборотаРасширеннаяПодсказка" id="46"/>
+					<ExtendedTooltip name="СохранитьАдаптерДокументооборотаРасширеннаяПодсказка" id="46" />
 				</Button>
 				<Button name="СохранитьОбработкуБСП" id="47">
 					<Type>Hyperlink</Type>
@@ -283,8 +283,60 @@
 							<v8:content>Сохраняет в файл обработку AI-помощника для регистрации в «Дополнительных отчетах и обработках». Сама ее не регистрирует.</v8:content>
 						</v8:item>
 					</ToolTip>
-					<ExtendedTooltip name="СохранитьОбработкуБСПРасширеннаяПодсказка" id="48"/>
+					<ExtendedTooltip name="СохранитьОбработкуБСПРасширеннаяПодсказка" id="48" />
 				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаБезопасность" id="52">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Безопасность и сеть</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<ShowTitle>true</ShowTitle>
+			<ThroughAlign>Use</ThroughAlign>
+			<ExtendedTooltip name="ГруппаБезопасностьРасширеннаяПодсказка" id="53" />
+			<ChildItems>
+				<CheckBoxField name="ОтключитьПроверкуСертификатовTLS" id="54">
+					<DataPath>НаборКонстант.AI_ОтключитьПроверкуСертификатовTLS</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отключить проверку сертификатов TLS</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>По умолчанию сертификаты HTTPS проверяются по корневым сертификатам ОС. Включайте только для внутренних прокси или серверов с самоподписанным сертификатом.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<CheckBoxType>Auto</CheckBoxType>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="ОтключитьПроверкуСертификатовTLSКонтекстноеМеню" id="55" />
+					<ExtendedTooltip name="ОтключитьПроверкуСертификатовTLSРасширеннаяПодсказка" id="56" />
+				</CheckBoxField>
+				<CheckBoxField name="РазрешитьПроизвольныеФоновыеЗадания" id="57">
+					<DataPath>НаборКонстант.AI_РазрешитьПроизвольныеФоновыеЗадания</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Разрешить запуск произвольных процедур в менеджере фоновых заданий</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>По умолчанию менеджер фоновых заданий запускает только внутренние обработчики очереди LLM и векторизации RAG. Включите, если внешние сценарии вызывают свои процедуры через AI_ОбработкаСервер.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<CheckBoxType>Auto</CheckBoxType>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="РазрешитьПроизвольныеФоновыеЗаданияКонтекстноеМеню" id="58" />
+					<ExtendedTooltip name="РазрешитьПроизвольныеФоновыеЗаданияРасширеннаяПодсказка" id="59" />
+				</CheckBoxField>
 			</ChildItems>
 		</UsualGroup>
 	</ChildItems>

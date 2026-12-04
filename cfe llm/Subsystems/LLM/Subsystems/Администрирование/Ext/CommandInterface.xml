@@ -11,5 +11,8 @@
 	<Command name="Constant.AI_СрокХраненияОценокДней.StandardCommand.Open"><Visibility><xr:Common>false</xr:Common></Visibility></Command>
 	<Command name="CommonForm.AI_НастройкиПодсистемы.StandardCommand.Open"><Visibility><xr:Common>true</xr:Common></Visibility></Command>
 	<Command name="Constant.AI_АдаптерКонфигурации.StandardCommand.Open"><Visibility><xr:Common>false</xr:Common></Visibility></Command>
+	<Command name="Constant.AI_ОтключитьПроверкуСертификатовTLS.StandardCommand.Open"><Visibility><xr:Common>false</xr:Common></Visibility></Command>
+	<Command name="Constant.AI_РазрешитьПроизвольныеФоновыеЗадания.StandardCommand.Open"><Visibility><xr:Common>false</xr:Common></Visibility></Command>
+	<Command name="InformationRegister.AI_СекретыПодключений.StandardCommand.OpenList"><Visibility><xr:Common>false</xr:Common></Visibility></Command>
 	</CommandsVisibility>
 </CommandInterface>

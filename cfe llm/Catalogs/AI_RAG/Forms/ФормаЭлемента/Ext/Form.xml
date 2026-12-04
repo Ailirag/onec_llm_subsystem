@@ -1,0 +1,312 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Подключение RAG</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка" id="1">
+			<Group>AlwaysHorizontal</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<InputField name="Наименование" id="3">
+					<DataPath>Объект.Description</DataPath>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="5"/>
+				</InputField>
+				<InputField name="Код" id="6">
+					<DataPath>Объект.Code</DataPath>
+					<Width>10</Width>
+					<ContextMenu name="КодКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="8"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаВладелец" id="9">
+			<Group>AlwaysHorizontal</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаВладелецРасширеннаяПодсказка" id="10"/>
+			<ChildItems>
+				<InputField name="Владелец" id="11">
+					<DataPath>Объект.Owner</DataPath>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="ВладелецКонтекстноеМеню" id="12"/>
+					<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="13"/>
+				</InputField>
+				<CheckBoxField name="Активен" id="14">
+					<DataPath>Объект.Активен</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="АктивенКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="АктивенРасширеннаяПодсказка" id="16"/>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаEmbedding" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сервис эмбеддингов</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<ShowTitle>true</ShowTitle>
+			<ExtendedTooltip name="ГруппаEmbeddingРасширеннаяПодсказка" id="18"/>
+			<ChildItems>
+				<InputField name="EmbeddingURL" id="19">
+					<DataPath>Объект.EmbeddingURL</DataPath>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="EmbeddingURLКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="EmbeddingURLРасширеннаяПодсказка" id="21"/>
+				</InputField>
+				<InputField name="EmbeddingМодель" id="22">
+					<DataPath>Объект.EmbeddingМодель</DataPath>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="EmbeddingМодельКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="EmbeddingМодельРасширеннаяПодсказка" id="24"/>
+				</InputField>
+				<UsualGroup name="ГруппаEmbeddingПараметры" id="25">
+					<Group>AlwaysHorizontal</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаEmbeddingПараметрыРасширеннаяПодсказка" id="26"/>
+					<ChildItems>
+						<InputField name="EmbeddingРазмерность" id="27">
+							<DataPath>Объект.EmbeddingРазмерность</DataPath>
+							<Width>10</Width>
+							<ContextMenu name="EmbeddingРазмерностьКонтекстноеМеню" id="28"/>
+							<ExtendedTooltip name="EmbeddingРазмерностьРасширеннаяПодсказка" id="29"/>
+						</InputField>
+						<InputField name="EmbeddingТаймаутСек" id="30">
+							<DataPath>Объект.EmbeddingТаймаутСек</DataPath>
+							<Width>10</Width>
+							<ContextMenu name="EmbeddingТаймаутСекКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="EmbeddingТаймаутСекРасширеннаяПодсказка" id="32"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="EmbeddingAPIКлючВвод" id="33">
+					<DataPath>EmbeddingAPIКлючВвод</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Новый ключ API сервиса эмбеддингов</v8:content>
+						</v8:item>
+					</Title>
+					<PasswordMode>true</PasswordMode>
+					<HorizontalStretch>true</HorizontalStretch>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Оставьте пустым, чтобы сохранить текущий ключ</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="EmbeddingAPIКлючВводКонтекстноеМеню" id="34"/>
+					<ExtendedTooltip name="EmbeddingAPIКлючВводРасширеннаяПодсказка" id="35"/>
+				</InputField>
+				<UsualGroup name="ГруппаEmbeddingСтатусКлюча" id="36">
+					<Group>AlwaysHorizontal</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаEmbeddingСтатусКлючаРасширеннаяПодсказка" id="37"/>
+					<ChildItems>
+						<LabelField name="СтатусКлючаEmbedding" id="38">
+							<DataPath>СтатусКлючаEmbedding</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>None</TitleLocation>
+							<ContextMenu name="СтатусКлючаEmbeddingКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="СтатусКлючаEmbeddingРасширеннаяПодсказка" id="40"/>
+						</LabelField>
+						<CheckBoxField name="ОчиститьКлючEmbedding" id="41">
+							<DataPath>ОчиститьКлючEmbedding</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Очистить ключ при записи</v8:content>
+								</v8:item>
+							</Title>
+							<CheckBoxType>Auto</CheckBoxType>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="ОчиститьКлючEmbeddingКонтекстноеМеню" id="42"/>
+							<ExtendedTooltip name="ОчиститьКлючEmbeddingРасширеннаяПодсказка" id="43"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаQdrant" id="44">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Векторное хранилище Qdrant</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<ShowTitle>true</ShowTitle>
+			<ExtendedTooltip name="ГруппаQdrantРасширеннаяПодсказка" id="45"/>
+			<ChildItems>
+				<InputField name="QdrantURL" id="46">
+					<DataPath>Объект.QdrantURL</DataPath>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="QdrantURLКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="QdrantURLРасширеннаяПодсказка" id="48"/>
+				</InputField>
+				<InputField name="QdrantТаймаутСек" id="49">
+					<DataPath>Объект.QdrantТаймаутСек</DataPath>
+					<Width>10</Width>
+					<ContextMenu name="QdrantТаймаутСекКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="QdrantТаймаутСекРасширеннаяПодсказка" id="51"/>
+				</InputField>
+				<InputField name="QdrantAPIКлючВвод" id="52">
+					<DataPath>QdrantAPIКлючВвод</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Новый ключ API Qdrant</v8:content>
+						</v8:item>
+					</Title>
+					<PasswordMode>true</PasswordMode>
+					<HorizontalStretch>true</HorizontalStretch>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Оставьте пустым, чтобы сохранить текущий ключ</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="QdrantAPIКлючВводКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="QdrantAPIКлючВводРасширеннаяПодсказка" id="54"/>
+				</InputField>
+				<UsualGroup name="ГруппаQdrantСтатусКлюча" id="55">
+					<Group>AlwaysHorizontal</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаQdrantСтатусКлючаРасширеннаяПодсказка" id="56"/>
+					<ChildItems>
+						<LabelField name="СтатусКлючаQdrant" id="57">
+							<DataPath>СтатусКлючаQdrant</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>None</TitleLocation>
+							<ContextMenu name="СтатусКлючаQdrantКонтекстноеМеню" id="58"/>
+							<ExtendedTooltip name="СтатусКлючаQdrantРасширеннаяПодсказка" id="59"/>
+						</LabelField>
+						<CheckBoxField name="ОчиститьКлючQdrant" id="60">
+							<DataPath>ОчиститьКлючQdrant</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Очистить ключ при записи</v8:content>
+								</v8:item>
+							</Title>
+							<CheckBoxType>Auto</CheckBoxType>
+							<TitleLocation>Right</TitleLocation>
+							<ContextMenu name="ОчиститьКлючQdrantКонтекстноеМеню" id="61"/>
+							<ExtendedTooltip name="ОчиститьКлючQdrantРасширеннаяПодсказка" id="62"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="63">
+			<Type>
+				<v8:Type>cfg:CatalogObject.AI_RAG</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="EmbeddingAPIКлючВвод" id="64">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключ API сервиса эмбеддингов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="QdrantAPIКлючВвод" id="65">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключ API Qdrant</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СтатусКлючаEmbedding" id="66">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус ключа эмбеддингов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СтатусКлючаQdrant" id="67">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус ключа Qdrant</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОчиститьКлючEmbedding" id="68">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить ключ эмбеддингов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОчиститьКлючQdrant" id="69">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить ключ Qdrant</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+</Form>

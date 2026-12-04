@@ -34,6 +34,9 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Role.AI_ПолныеПрава</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.AI_НастройкиПодсистемы</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Constant.AI_АдаптерКонфигурации</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Constant.AI_РазрешитьПроизвольныеФоновыеЗадания</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Constant.AI_ОтключитьПроверкуСертификатовTLS</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.AI_СекретыПодключений</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects />
