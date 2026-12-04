@@ -311,6 +311,10 @@ try {
     if ($sprint2Result.Count -ne 1) {
         throw "Sprint 2 contracts test did not run exactly once. See $resultFile"
     }
+    $sprint3Result = @($resultLines | Where-Object { $_ -like "PASS|sprint3_contracts|*" })
+    if ($sprint3Result.Count -ne 1) {
+        throw "Sprint 3 contracts test did not run exactly once. See $resultFile"
+    }
 } finally {
     if ($ownsLintBridge -and $lintBridgeProcess -and -not $lintBridgeProcess.HasExited) {
         Stop-Process -Id $lintBridgeProcess.Id -Force -ErrorAction SilentlyContinue

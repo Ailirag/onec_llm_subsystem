@@ -508,6 +508,48 @@
 				<Event name="DocumentComplete">ЛентаДиалогаДокументСформирован</Event>
 			</Events>
 		</HTMLDocumentField>
+		<UsualGroup name="ПанельПодтвержденияMCP" id="243">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Требуется подтверждение внешнего MCP-инструмента</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ПанельПодтвержденияMCPРасширеннаяПодсказка" id="244"/>
+			<ChildItems>
+				<InputField name="ТекстПодтвержденияMCP" id="245">
+					<DataPath>ТекстПодтвержденияMCP</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleLocation>None</TitleLocation>
+					<MultiLine>true</MultiLine>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Height>4</Height>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="ТекстПодтвержденияMCPКонтекстноеМеню" id="246"/>
+					<ExtendedTooltip name="ТекстПодтвержденияMCPРасширеннаяПодсказка" id="247"/>
+				</InputField>
+				<UsualGroup name="КнопкиПодтвержденияMCP" id="248">
+					<Group>AlwaysHorizontal</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="КнопкиПодтвержденияMCPРасширеннаяПодсказка" id="249"/>
+					<ChildItems>
+						<Button name="ПодтвердитьВызовMCP" id="250">
+							<CommandName>Form.Command.ПодтвердитьВызовMCP</CommandName>
+							<Representation>PictureAndText</Representation>
+							<ExtendedTooltip name="ПодтвердитьВызовMCPРасширеннаяПодсказка" id="251"/>
+						</Button>
+						<Button name="ОтклонитьВызовMCP" id="252">
+							<CommandName>Form.Command.ОтклонитьВызовMCP</CommandName>
+							<Representation>PictureAndText</Representation>
+							<ExtendedTooltip name="ОтклонитьВызовMCPРасширеннаяПодсказка" id="253"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ПанельВложений" id="101">
 			<Title>
 				<v8:item>
@@ -1453,6 +1495,29 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="ОжидаетПодтвержденияMCP" id="254">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ХешПодтвержденияMCP" id="255">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекстПодтвержденияMCP" id="256">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="Отправить" id="233">
@@ -1613,6 +1678,44 @@
 				</v8:item>
 			</ToolTip>
 			<Action>АрхивироватьДиалогОбработка</Action>
+		</Command>
+		<Command name="ПодтвердитьВызовMCP" id="257">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подтвердить выполнение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Разрешить однократное выполнение внешнего MCP-инструмента с показанными аргументами.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПодтвердитьВызовMCPОбработка</Action>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+		</Command>
+		<Command name="ОтклонитьВызовMCP" id="258">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отклонить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Запретить вызов внешнего MCP-инструмента и продолжить диалог без выполнения действия.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтклонитьВызовMCPОбработка</Action>
+			<Picture>
+				<xr:Ref>StdPicture.Delete</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
 		</Command>
 	</Commands>
 </Form>

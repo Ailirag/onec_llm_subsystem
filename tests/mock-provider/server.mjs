@@ -16,6 +16,7 @@ const slowEmbeddingDelayMs = 6000;
 const qdrantCollections = new Map();
 let qdrantOperationSequence = 0;
 let mcpSessionSequence = 0;
+let mcpWriteCalls = 0;
 
 function json(res, statusCode, body) {
   const payload = JSON.stringify(body);
@@ -40,7 +41,28 @@ function mcpError(res, statusCode, id, code, message) {
   json(res, statusCode, { jsonrpc: "2.0", id, error: { code, message } });
 }
 
-function mcpTools(cursor) {
+function mcpTools(cursor, pathname = "/mcp") {
+  if (pathname === "/mcp-write") {
+    return {
+      resultType: "complete",
+      tools: [{
+        name: "create_ticket",
+        title: "Create external ticket",
+        description: "Creates an external ticket with side effects; requires user confirmation.",
+        annotations: {
+          readOnlyHint: false,
+          destructiveHint: true,
+        },
+        inputSchema: {
+          type: "object",
+          properties: {
+            title: { type: "string" },
+          },
+          required: ["title"],
+        },
+      }],
+    };
+  }
   if (!cursor) {
     return {
       resultType: "complete",
@@ -150,7 +172,7 @@ function handleMcp(req, res, url, body) {
     return;
   }
   if (body.method === "tools/list") {
-    mcpResult(res, body.id, mcpTools(body.params?.cursor));
+    mcpResult(res, body.id, mcpTools(body.params?.cursor, url.pathname));
     return;
   }
   if (body.method === "tools/call") {
@@ -163,6 +185,17 @@ function handleMcp(req, res, url, body) {
         resultType: "input_required",
         requestState: "approval-state",
         inputRequests: {},
+      });
+      return;
+    }
+    if (body.params?.name === "create_ticket") {
+      const title = String(body.params?.arguments?.title ?? "");
+      mcpWriteCalls += 1;
+      mcpResult(res, body.id, {
+        resultType: "complete",
+        content: [{ type: "text", text: `MCP_WRITE_EXECUTED:${title}:${mcpWriteCalls}` }],
+        structuredContent: { created: true, title, callCount: mcpWriteCalls },
+        isError: false,
       });
       return;
     }
@@ -753,6 +786,14 @@ function handleChatCompletions(req, res, body) {
   }
   const hasToolOutput = contains(body.messages, (value) => value?.role === "tool");
   if (hasToolOutput) {
+    let toolReply = "MOCK_AGENT_OK";
+    if (hasText("MCP_WRITE_EXECUTED")) {
+      toolReply = "MOCK_MCP_WRITE_CONFIRMED_OK";
+    } else if (hasText("отклонил выполнение внешнего MCP-инструмента")) {
+      toolReply = "MOCK_MCP_WRITE_REJECTED_OK";
+    } else if (hasText("MCP_ECHO_OK")) {
+      toolReply = "MOCK_MCP_AGENT_OK";
+    }
     json(res, 200, {
       id: `chatcmpl_mock_${++responseSequence}`,
       object: "chat.completion",
@@ -763,7 +804,7 @@ function handleChatCompletions(req, res, body) {
           finish_reason: "stop",
           message: {
             role: "assistant",
-            content: hasText("MCP_ECHO_OK") ? "MOCK_MCP_AGENT_OK" : "MOCK_AGENT_OK",
+            content: toolReply,
           },
         },
       ],
@@ -773,15 +814,21 @@ function handleChatCompletions(req, res, body) {
   }
 
   if (Array.isArray(body.tools) && body.tools.length > 0) {
+    const writeTool = body.tools.find(
+      (tool) => String(tool?.function?.name ?? "").includes("create_ticket"),
+    );
     const mcpTool = body.tools.find(
       (tool) => String(tool?.function?.name ?? "").startsWith("mcp_"),
     );
-    const toolName = hasText("MCP_SMOKE") && mcpTool
-      ? mcpTool.function.name
-      : "catalog_record_counts";
-    const toolArguments = toolName.startsWith("mcp_")
-      ? { message: "from-chat-agent" }
-      : { objects: ["Справочник.Контрагенты"], top: 5, include_empty: true };
+    let toolName = "catalog_record_counts";
+    let toolArguments = { objects: ["Справочник.Контрагенты"], top: 5, include_empty: true };
+    if (hasText("MCP_CONFIRM_WRITE") && writeTool) {
+      toolName = writeTool.function.name;
+      toolArguments = { title: "Deploy v1.2.0" };
+    } else if (hasText("MCP_SMOKE") && mcpTool) {
+      toolName = mcpTool.function.name;
+      toolArguments = { message: "from-chat-agent" };
+    }
     json(res, 200, {
       id: `chatcmpl_mock_${++responseSequence}`,
       object: "chat.completion",
@@ -894,6 +941,17 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (req.method === "GET" && url.pathname === "/mcp-write-stats") {
+    json(res, 200, { calls: mcpWriteCalls });
+    return;
+  }
+
+  if (req.method === "DELETE" && url.pathname === "/mcp-write-stats") {
+    mcpWriteCalls = 0;
+    json(res, 200, { calls: 0 });
+    return;
+  }
+
   if ([
     "/mcp",
     "/mcp-auth",
@@ -901,6 +959,7 @@ const server = http.createServer(async (req, res) => {
     "/mcp-header",
     "/mcp-auth-no-downgrade",
     "/mcp-legacy",
+    "/mcp-write",
   ].includes(url.pathname)) {
     handleMcp(req, res, url, body);
     return;
