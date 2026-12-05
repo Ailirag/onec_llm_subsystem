@@ -74,4 +74,41 @@ export default async function(ctx) {
       'В списке AI_ИдентификаторыЧанков отсутствует колонка Коллекция',
     );
   });
+
+  await step('Проверить паспорта пользовательских инструкций v1.2 и встроенную F1-справку настроек', async () => {
+    for (const scenario of ['security-settings-and-secrets', 'mcp-write-confirmation', 'safe-scenario-launch']) {
+      const passportUrl = new URL(`../guides/${scenario}.guide.json`, import.meta.url);
+      const scriptUrl = new URL(`../guides/${scenario}.mjs`, import.meta.url);
+      assert.ok(fs.existsSync(scriptUrl), `Отсутствует сценарий инструкции: ${scenario}.mjs`);
+      const passport = JSON.parse(fs.readFileSync(passportUrl, 'utf8'));
+      assert.equal(passport.schemaVersion, 1, `Некорректная schemaVersion в ${scenario}.guide.json`);
+      assert.ok(Array.isArray(passport.help) && passport.help.length > 0, `Пустой список help в ${scenario}.guide.json`);
+    }
+
+    await navigateLink('e1cib/app/ОбщаяФорма.AI_НастройкиПодсистемы');
+    await waitForUiReady(getPage);
+    await getPage().keyboard.press('F1');
+    let helpChecked = false;
+    for (let attempt = 0; attempt < 15; attempt += 1) {
+      for (const frame of getPage().frames()) {
+        const info = await frame.evaluate(() => {
+          const h1 = document.querySelector('h1');
+          if (!h1) return null;
+          const imgs = Array.from(document.images);
+          return {
+            title: h1.innerText.trim(),
+            hasSecurity: document.body.innerText.includes('Отключить проверку сертификатов TLS'),
+            unloaded: imgs.filter(img => !img.complete || img.naturalWidth === 0).length,
+          };
+        }).catch(() => null);
+        if (info && info.title === 'Настройки подсистемы LLM' && info.hasSecurity && info.unloaded === 0) {
+          helpChecked = true;
+          break;
+        }
+      }
+      if (helpChecked) break;
+      await getPage().waitForTimeout(500);
+    }
+    assert.equal(helpChecked, true, 'F1-справка AI_НастройкиПодсистемы не открылась или не содержит актуальный раздел «Безопасность и сеть»');
+  });
 }

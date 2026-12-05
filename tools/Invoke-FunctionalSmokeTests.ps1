@@ -49,6 +49,68 @@ function Assert-KnowledgeBundleHelpRegistration {
     }
 }
 
+function Assert-EmbeddedHelpAndGuidesContract {
+    $extensionRoot = Join-Path $repositoryPath "cfe llm"
+    $helpPages = @(
+        Get-ChildItem -LiteralPath $extensionRoot -Recurse -File -Filter "ru.html" |
+            Where-Object { ($_.FullName -replace '\\', '/') -match '/Ext/Help/ru\.html$' }
+    )
+    if ($helpPages.Count -lt 26) {
+        throw "Expected at least 26 embedded F1 help pages in cfe llm, found $($helpPages.Count)."
+    }
+
+    $retiredPhrases = @(
+        "Требовать подтверждение (пока не поддерживается)",
+        "векторизуется только в одну из них",
+        "хранятся в карточке провайдера",
+        "права пользователя на исходные объекты не проверяются"
+    )
+    foreach ($page in $helpPages) {
+        $text = Get-Content -Raw -LiteralPath $page.FullName -Encoding UTF8
+        if ($text -notmatch 'data-mark="onec-help-link-fix"') {
+            throw "Embedded F1 help page is missing onec-help-link-fix script: $($page.FullName)"
+        }
+        foreach ($retired in $retiredPhrases) {
+            if ($text.Contains($retired)) {
+                throw "Embedded F1 help page contains outdated text '$retired': $($page.FullName)"
+            }
+        }
+    }
+
+    $requiredFacts = @(
+        @{ Path = "Subsystems\LLM\Ext\Help\ru.html"; Text = "AI_СекретыПодключений" },
+        @{ Path = "CommonForms\AI_НастройкиПодсистемы\Ext\Help\ru.html"; Text = "Отключить проверку сертификатов TLS" },
+        @{ Path = "Catalogs\AI_Провайдеры\Ext\Help\ru.html"; Text = "AI_СекретыПодключений" },
+        @{ Path = "Catalogs\AI_RAG\Ext\Help\ru.html"; Text = "AI_СекретыПодключений" },
+        @{ Path = "Catalogs\AI_RAGКоллекции\Ext\Help\ru.html"; Text = "AI_RAG.ACL" },
+        @{ Path = "Catalogs\AI_ПрофилиMCP\Ext\Help\ru.html"; Text = "Требовать подтверждение пользователя" },
+        @{ Path = "DataProcessors\AI_ЧатПоДаннымБазы\Ext\Help\ru.html"; Text = "Подтвердить выполнение" },
+        @{ Path = "Catalogs\AI_МестаЗапускаСценариев\Ext\Help\ru.html"; Text = "Запретить прямую запись мимо формы" }
+    )
+    foreach ($check in $requiredFacts) {
+        $fullPath = Join-Path $extensionRoot $check.Path
+        $text = Get-Content -Raw -LiteralPath $fullPath -Encoding UTF8
+        if (-not $text.Contains($check.Text)) {
+            throw "Embedded F1 help page is missing required v1.2 fact '$($check.Text)': $fullPath"
+        }
+    }
+
+    $guidesDir = Join-Path $repositoryPath "tests\web-ui\guides"
+    foreach ($scenario in @("security-settings-and-secrets", "mcp-write-confirmation", "safe-scenario-launch")) {
+        $passportFile = Join-Path $guidesDir "$scenario.guide.json"
+        $scriptFile = Join-Path $guidesDir "$scenario.mjs"
+        foreach ($f in @($passportFile, $scriptFile)) {
+            if (-not (Test-Path -LiteralPath $f -PathType Leaf)) {
+                throw "User guide file is missing: $f"
+            }
+        }
+        $passport = Get-Content -Raw -LiteralPath $passportFile -Encoding UTF8 | ConvertFrom-Json
+        if ([int]$passport.schemaVersion -ne 1 -or @($passport.tasks).Count -eq 0 -or @($passport.help).Count -eq 0) {
+            throw "User guide passport has invalid schemaVersion/tasks/help: $passportFile"
+        }
+    }
+}
+
 function Assert-McpSecretAccessContract {
     $restrictedRoles = @("AI_ПользовательLLM", "AI_АнализДанныхАгентом")
     foreach ($role in $restrictedRoles) {
@@ -206,6 +268,7 @@ function Wait-LintBridge {
 
 $baseFullPath = [System.IO.Path]::GetFullPath($BasePath)
 Assert-KnowledgeBundleHelpRegistration
+Assert-EmbeddedHelpAndGuidesContract
 Assert-McpSecretAccessContract
 Assert-ConnectionSecretAccessContract
 Assert-QueryConsoleExtractionContract

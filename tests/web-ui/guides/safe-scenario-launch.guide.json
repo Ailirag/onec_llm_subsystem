@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "tasks": ["sprint2-write-guards", "sprint3-do-mdm-pilots"],
+  "title": "Как ограничить прямую запись объекта в месте запуска сценария (1С:ДО и 1С:MDM)",
+  "persona": "",
+  "seeds": [],
+  "help": [
+    "Catalog.AI_МестаЗапускаСценариев",
+    "DataProcessor.AI_ПомощникКонтекста",
+    "Catalog.AI_RAGКоллекции"
+  ],
+  "status": "draft"
+}
