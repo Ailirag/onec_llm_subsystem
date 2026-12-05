@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -22,7 +22,7 @@
 Секрет хранится отдельно от карточки и после записи не показывается: поле пустое. Прямого доступа к хранилищу секретов у прикладных ролей нет. Пустое поле при записи прежний секрет не меняет; чтобы заменить секрет, введите новый.</li>
 <li>Нажмите <strong>«Проверить подключение»</strong>: карточка запишется, итог появится в полях «Статус подключения», «Версия протокола» и «Текст ошибки».</li>
 <li>Нажмите <strong>«Загрузить инструменты»</strong>: список инструментов сервера попадет в <a href="Catalog.AI_MCPИнструменты/Help">MCP-инструменты</a>. Пропавшие на сервере инструменты выключаются, а не удаляются.</li>
-<li>Включите нужные инструменты в <a href="Catalog.AI_ПрофилиMCP/Help">профиль MCP</a> с режимом «Выполнять автоматически», укажите профиль в <a href="Catalog.AI_Агенты/Help">агенте</a> и включите у агента «Агентский режим».</li>
+<li>Включите нужные инструменты в <a href="Catalog.AI_ПрофилиMCP/Help">профиль MCP</a> с режимом «Выполнять автоматически» (для инструментов только на чтение) или «Требовать подтверждение пользователя» (для изменяющих и разрушительных инструментов), укажите профиль в <a href="Catalog.AI_Агенты/Help">агенте</a> и включите у агента «Агентский режим».</li>
 </ol>
 
 <h2>Поля</h2>
@@ -52,5 +52,21 @@
 })();
 </script>
 <!--/session-links-->
-</body>
+<script data-mark="onec-help-link-fix">
+// Веб-клиент открывает ссылку между страницами справки без параметров сеанса и
+// показывает «страница отсутствует». Параметры берутся из адреса самой страницы
+// и возвращаются ссылкам при клике: иначе каждая вторая ссылка справки ведёт в
+// пустоту, и пользователь решает, что справки нет.
+(function () {
+  var query = window.location.search || "";
+  if (!query) { return; }
+  document.addEventListener("click", function (event) {
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!link) { return; }
+    var href = link.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || href.indexOf("?") >= 0 || /^[a-z]+:/i.test(href)) { return; }
+    link.setAttribute("href", href + query);
+  }, true);
+})();
+</script></body>
 </html>

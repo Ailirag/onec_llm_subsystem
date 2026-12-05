@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -54,5 +54,21 @@
 })();
 </script>
 <!--/session-links-->
-</body>
+<script data-mark="onec-help-link-fix">
+// Веб-клиент открывает ссылку между страницами справки без параметров сеанса и
+// показывает «страница отсутствует». Параметры берутся из адреса самой страницы
+// и возвращаются ссылкам при клике: иначе каждая вторая ссылка справки ведёт в
+// пустоту, и пользователь решает, что справки нет.
+(function () {
+  var query = window.location.search || "";
+  if (!query) { return; }
+  document.addEventListener("click", function (event) {
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!link) { return; }
+    var href = link.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || href.indexOf("?") >= 0 || /^[a-z]+:/i.test(href)) { return; }
+    link.setAttribute("href", href + query);
+  }, true);
+})();
+</script></body>
 </html>

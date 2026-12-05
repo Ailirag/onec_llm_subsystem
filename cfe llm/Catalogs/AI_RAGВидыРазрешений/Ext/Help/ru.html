@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -22,6 +22,7 @@
 <li>Метки одного вида объединяются через «или», разных видов — через «и».</li>
 <li>Сравнение точное, с учетом регистра. Метка без вида не действует.</li>
 <li>Для организации и раздела послабления нет: метка «Организация = X» скроет фрагменты с меткой default.</li>
+<li>Помимо меток агента, фрагменты с привязкой к объектам 1С дополнительно фильтруются по персональным правам чтения и RLS текущего пользователя (событие журнала <code>AI_RAG.ACL</code>).</li>
 </ul>
 <p>См. также: <a href="Subsystem.LLM/Help">как устроена подсистема LLM</a>.</p>
 <!--session-links-->
@@ -38,5 +39,21 @@
 })();
 </script>
 <!--/session-links-->
-</body>
+<script data-mark="onec-help-link-fix">
+// Веб-клиент открывает ссылку между страницами справки без параметров сеанса и
+// показывает «страница отсутствует». Параметры берутся из адреса самой страницы
+// и возвращаются ссылкам при клике: иначе каждая вторая ссылка справки ведёт в
+// пустоту, и пользователь решает, что справки нет.
+(function () {
+  var query = window.location.search || "";
+  if (!query) { return; }
+  document.addEventListener("click", function (event) {
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!link) { return; }
+    var href = link.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || href.indexOf("?") >= 0 || /^[a-z]+:/i.test(href)) { return; }
+    link.setAttribute("href", href + query);
+  }, true);
+})();
+</script></body>
 </html>

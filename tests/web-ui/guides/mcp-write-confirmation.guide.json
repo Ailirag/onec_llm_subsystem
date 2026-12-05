@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "tasks": ["sprint3-mcp-confirmation"],
+  "title": "Как настроить подтверждение изменяющих MCP-инструментов и работу в чате",
+  "persona": "",
+  "seeds": [],
+  "help": [
+    "Catalog.AI_MCPСерверы",
+    "Catalog.AI_MCPИнструменты",
+    "Catalog.AI_ПрофилиMCP",
+    "DataProcessor.AI_ЧатПоДаннымБазы",
+    "DataProcessor.AI_МониторАгентскихОпераций"
+  ],
+  "status": "draft"
+}
